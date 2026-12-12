@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant A as app.js render()
+  participant D as Dictionary T (kk, ru, en)
+  participant L as localStorage
+  V->>B: Open a page
+  B->>A: Load app.js
+  A->>L: Read saved lang and theme
+  L-->>A: Saved values or nothing
+  A->>D: Get texts for the language
+  A->>B: Build header, content and footer, set lang and title
+  V->>B: Click KK or RU or EN
+  B->>A: Click handler
+  A->>L: Save lang
+  A->>D: Get texts for the new language
+  A->>B: Rebuild page and keep focus on the pressed button
+  V->>B: Open another page
+  B->>A: Load app.js
+  A->>L: Read saved lang
+  A->>B: Show the page in the same language

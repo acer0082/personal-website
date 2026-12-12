@@ -1,0 +1,57 @@
+:root{--bg:#f2f5f7;--ink:#14212b;--mute:#4a5b68;--acc:#17704a;--on:#fff;--line:#c9d5dd;--card:#fff;--err:#b3261e}
+:root[data-theme="dark"]{--bg:#0f1a21;--ink:#e8eff3;--mute:#a3b5c1;--acc:#4cc38a;--on:#0f1a21;--line:#2c3f4b;--card:#16242d;--err:#ff8a80}
+:root[data-theme="light"]{--bg:#f2f5f7;--ink:#14212b;--mute:#4a5b68;--acc:#17704a;--on:#fff;--line:#c9d5dd;--card:#fff;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--ink:#e8eff3;--mute:#a3b5c1;--acc:#4cc38a;--on:#0f1a21;--line:#2c3f4b;--card:#16242d;--err:#ff8a80}}
+*{box-sizing:border-box}
+html{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;max-width:48rem;margin-inline:auto;padding:0 1.25rem 2rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--on);padding:.6rem 1rem}
+.skip:focus{left:0;z-index:10}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+nav{flex-basis:100%;order:3}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--acc)}
+nav a[aria-current=page]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--acc)}
+.lang,.theme{display:flex;gap:.25rem}
+.lang button,.theme button{min-width:44px;min-height:44px;padding:0 .6rem;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;border-radius:6px;cursor:pointer}
+.lang button[aria-pressed=true],.theme button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+main{padding:2.5rem 0 1rem}
+h1{font-size:clamp(2.4rem,8vw,4.5rem);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 1.5rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem}
+.lead{font-size:1.35rem;color:var(--ink)}
+p,li,dd{max-width:65ch}
+dl{display:grid;grid-template-columns:1fr;gap:.25rem 1.5rem}
+dt{font-weight:700;color:var(--mute);margin-top:1rem}
+dd{margin:0}
+@media (min-width:40rem){dl{grid-template-columns:14rem 1fr}dt{margin-top:0}dd{margin-bottom:.9rem}}
+ul{padding-left:1.2rem}
+.cards{display:grid;gap:1rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
+.card h2{margin:0 0 .4rem;font-size:1.15rem}
+.card p{margin:.35rem 0}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font-size:.82rem;font-weight:600;padding:.2rem .55rem;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.btn-link{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--acc);border-radius:6px;text-decoration:none;font-weight:600}
+.btn-link:hover{background:var(--acc);color:var(--on)}
+form{display:grid;gap:1rem;margin-top:1.5rem;max-width:32rem}
+label{display:grid;gap:.25rem;font-weight:600}
+input,textarea{font:inherit;padding:.7rem;min-height:44px;border:1px solid var(--mute);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:8rem}
+button.send{justify-self:start;min-height:44px;padding:0 1.4rem;border:0;border-radius:6px;background:var(--acc);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+.err{color:var(--err);margin:0;min-height:1.2em}
+.ok{color:var(--acc);font-weight:600}
+.note{color:var(--mute);margin-top:1.5rem}
+footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){
+  h1{animation:in .5s ease-out}
+  .card{transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--acc)}
+  .lang button,.theme button,button.send,.btn-link{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}

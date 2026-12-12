@@ -1,0 +1,40 @@
+classDiagram
+  class HtmlPages{
+    index, education, subjects
+    interests, projects, future
+    contact, 404
+    shell with data-page
+  }
+  class Stylesheet{
+    css variables for light and dark
+    responsive layout
+    focus and reduced motion
+  }
+  class AppScript{
+    render(lang, theme, focus)
+    readPref and writePref
+    initialLang and initialTheme
+  }
+  class Dictionary{
+    en
+    ru
+    kk
+    navigation, pages, form texts
+  }
+  class ContactForm{
+    validate email and message
+    open mailto link
+  }
+  class Storage{
+    localStorage keys lang and theme
+  }
+  class Hosting{
+    InfinityFree htdocs
+    HTTPS subdomain
+  }
+  HtmlPages --> Stylesheet
+  HtmlPages --> AppScript
+  AppScript --> Dictionary
+  AppScript --> ContactForm
+  AppScript --> Storage
+  Hosting --> HtmlPages
